@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /blogs/{blogId} {
+      allow read: if resource.data.status == 'published' || isOwner(resource.data.author.uid) || isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.author.uid == request.auth.uid
+        && request.resource.data.keys().hasAll(['title', 'content', 'excerpt', 'category', 'author', 'status', 'createdAt', 'updatedAt']);
+      allow update: if signedIn()
+        && (isOwner(resource.data.author.uid) || isAdmin())
+        && request.resource.data.author.uid == resource.data.author.uid;
+      allow delete: if signedIn() && (isOwner(resource.data.author.uid) || isAdmin());
+    }
+
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.author.uid == request.auth.uid;
+      allow update, delete: if signedIn()
+        && (isOwner(resource.data.author.uid) || isAdmin());
+    }
+
+    match /likes/{likeId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && likeId == request.resource.data.blogId + '_' + request.auth.uid;
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /bookmarks/{bookmarkId} {
+      allow read, write: if signedIn()
+        && bookmarkId.matches('.*_' + request.auth.uid)
+        && (!exists(/databases/$(database)/documents/bookmarks/$(bookmarkId)) || resource.data.userId == request.auth.uid);
+    }
+  }
+}

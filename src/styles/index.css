@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply min-h-screen bg-paper text-ink antialiased transition-colors dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+html,
+body,
+#root {
+  @apply max-w-full overflow-x-hidden;
+}
+
+a {
+  @apply transition-colors;
+}
+
+.container-shell {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-skybrand focus:ring-offset-2 dark:focus:ring-offset-zinc-950;
+}
+
+.btn-primary {
+  @apply btn bg-ink text-white hover:bg-zinc-800 dark:bg-white dark:text-ink dark:hover:bg-zinc-200;
+}
+
+.btn-secondary {
+  @apply btn border border-zinc-200 bg-white text-ink hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800;
+}
+
+.input {
+  @apply w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-zinc-400 focus:border-skybrand focus:ring-4 focus:ring-blue-100 dark:border-zinc-800 dark:bg-zinc-900 dark:focus:ring-blue-950;
+}
+
+.label {
+  @apply text-sm font-semibold text-zinc-700 dark:text-zinc-200;
+}
+
+.card {
+  @apply rounded-lg border border-zinc-200 bg-white shadow-sm transition dark:border-zinc-800 dark:bg-zinc-900;
+  min-width: 0;
+}
+
+.prose-blog {
+  @apply prose prose-zinc max-w-none dark:prose-invert prose-headings:font-serif prose-a:text-skybrand;
+}
+
+.ql-toolbar.ql-snow,
+.ql-container.ql-snow {
+  @apply border-zinc-200 dark:border-zinc-800;
+}
+
+.ql-toolbar.ql-snow {
+  @apply rounded-t-lg bg-white dark:bg-zinc-900;
+}
+
+.ql-container.ql-snow {
+  @apply min-h-72 rounded-b-lg bg-white text-base dark:bg-zinc-900 dark:text-zinc-100;
+}
+
+.ql-editor,
+.ql-editor p,
+.ql-editor span,
+.prose-blog {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ql-editor {
+  max-width: 100%;
+}
