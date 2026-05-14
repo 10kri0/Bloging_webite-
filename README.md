@@ -1,78 +1,71 @@
-# Inkspire Blog Platform
+# letsknowtrue — Blog Platform
 
-A modern full-stack blog platform built with React, Vite, Firebase Authentication, Cloud Firestore, Firebase Storage, Tailwind CSS, React Router, Context API, React Hot Toast, a React Quill editor, and Framer Motion.
+A modern full-stack blog platform built with **React**, **Vite**, **Firebase Authentication**, **Cloud Firestore**, **Firebase Storage**, **Tailwind CSS**, **React Router**, **Context API**, **React Hot Toast**, **React Quill**, and **Framer Motion**.
+
+> Discover and share stories that matter — authentic voices, real-time updates, and a rich writing experience.
 
 ## Features
 
-- Email/password signup and login
-- Google authentication
-- Phone OTP authentication
-- Forgot password flow
-- Persistent auth state
-- Protected routes and logout
-- Blog CRUD with ownership validation
-- Rich text and Markdown editing
-- Draft saving and publishing
-- Firebase Storage thumbnail uploads with client-side image compression
-- Real-time Firestore reads with `onSnapshot`
-- Categories, search, trending posts, infinite load-more flow
-- Dashboard with author-only posts, stats, and recent activity
-- Profile page with avatar upload
-- Likes, comments, bookmarks, share buttons, reading time, SEO meta updates
-- Dark/light mode, responsive UI, skeleton loaders, toast notifications, page transitions
-- Admin panel route gated by `users/{uid}.role === "admin"`
-- Firebase Hosting, Firestore rules, Storage rules, and indexes included
+- ✅ Email/password signup and login
+- ✅ Google OAuth authentication
+- ✅ Forgot password flow
+- ✅ Persistent auth state across sessions
+- ✅ Protected routes and logout
+- ✅ Blog CRUD with ownership validation
+- ✅ Rich text and Markdown editing (React Quill)
+- ✅ Draft saving and publishing
+- ✅ Firebase Storage thumbnail uploads with client-side image compression
+- ✅ Real-time Firestore reads with `onSnapshot`
+- ✅ Categories, search, trending posts, infinite load-more
+- ✅ Dashboard with author-only posts, stats, and recent activity
+- ✅ Profile page with avatar upload
+- ✅ Likes, comments, bookmarks, share buttons, reading time, SEO meta updates
+- ✅ Dark/light mode toggle
+- ✅ Responsive UI, skeleton loaders, toast notifications, page transitions
+- ✅ Admin panel route gated by `users/{uid}.role === "admin"`
+- ✅ Firebase Hosting, Firestore rules, Storage rules, and indexes included
 
 ## Project Structure
 
 ```txt
 src/
- ├── assets/
- ├── components/
- ├── context/
- ├── firebase/
- ├── hooks/
- ├── layouts/
- ├── pages/
- ├── routes/
- ├── services/
- ├── styles/
- ├── utils/
+ ├── assets/          # Static assets (images, icons)
+ ├── components/      # Reusable UI components (Navbar, Footer, BlogCard, etc.)
+ ├── context/         # React Context (AuthContext, ThemeContext)
+ ├── firebase/        # Firebase config and initialization
+ ├── hooks/           # Custom hooks (useBlogs, useComments)
+ ├── layouts/         # Page layouts (MainLayout, AuthLayout)
+ ├── pages/           # Route pages (Home, Login, Signup, Dashboard, etc.)
+ ├── routes/          # App routing (AppRoutes)
+ ├── services/        # Firebase service functions (authService, blogService, etc.)
+ ├── styles/          # Global CSS (index.css)
+ ├── utils/           # Helpers (constants, formatters, firebaseErrors, etc.)
  ├── App.jsx
  └── main.jsx
 ```
 
-## Installation Commands
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/10kri0/Bloging_webite-.git
+cd Bloging_webite-
+```
+
+### 2. Install dependencies
 
 ```bash
 npm install
-npm install firebase react-router-dom tailwindcss postcss autoprefixer react-hot-toast react-quill-new quill framer-motion lucide-react dompurify marked
-npm install -D vite @vitejs/plugin-react eslint eslint-plugin-react eslint-plugin-react-hooks eslint-plugin-react-refresh globals
-npx tailwindcss init -p
 ```
 
-The project already includes `tailwind.config.js`, `postcss.config.js`, and Vite config, so after cloning this generated code you only need:
-
-```bash
-npm install
-```
-
-## Firebase Setup
-
-1. Create a Firebase project at <https://console.firebase.google.com>.
-2. Add a Web App in Project Settings.
-3. Enable Authentication providers:
-   - Email/Password
-   - Google
-   - Phone
-4. Add authorized domains for local and production auth, such as `localhost` and your Firebase Hosting domain.
-5. Create a Cloud Firestore database.
-6. Enable Firebase Storage.
-7. Copy `.env.example` to `.env` and fill in your Firebase Web App values:
+### 3. Set up environment variables
 
 ```bash
 cp .env.example .env
 ```
+
+Fill in your Firebase project values in `.env`:
 
 ```env
 VITE_FIREBASE_API_KEY=your_api_key
@@ -85,27 +78,35 @@ VITE_FIREBASE_APP_ID=your_app_id
 VITE_FIREBASE_MEASUREMENT_ID=your_measurement_id
 ```
 
-### Phone Auth Notes
-
-- Phone numbers must use E.164 format, for example `+919876543210`.
-- Firebase Phone Auth uses reCAPTCHA in the browser. Disable ad blockers/privacy shields for `localhost:5173` while testing.
-- Add test phone numbers in Firebase Console > Authentication > Sign-in method > Phone to test OTP without sending real SMS.
-
-## Firestore Collections
-
-- `users/{uid}` stores public profile, role, bio, and avatar URL.
-- `blogs/{blogId}` stores title, content, excerpt, category, thumbnail, author object, stats, status, timestamps, tags, slug, and reading time.
-- `comments/{commentId}` stores blog comments.
-- `likes/{blogId_uid}` stores one like per user per blog.
-- `bookmarks/{blogId_uid}` stores one bookmark per user per blog.
-
-## Development
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite, usually <http://localhost:5173>.
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## Firebase Setup
+
+1. Go to [Firebase Console](https://console.firebase.google.com) and create a project.
+2. Add a **Web App** in Project Settings and copy the config values to `.env`.
+3. Enable Authentication providers:
+   - **Email/Password**
+   - **Google**
+4. Add authorized domains: `localhost` and your Firebase Hosting domain.
+5. Create a **Cloud Firestore** database (start in test mode, then deploy rules).
+6. Enable **Firebase Storage**.
+7. Deploy the included Firestore and Storage rules (see Deployment section).
+
+## Firestore Collections
+
+| Collection | Description |
+|---|---|
+| `users/{uid}` | Public profile, role (`user` / `admin`), bio, avatar URL |
+| `blogs/{blogId}` | Title, content, excerpt, category, thumbnail, author, stats, status, timestamps, tags, slug, reading time |
+| `comments/{commentId}` | Blog comments with author info |
+| `likes/{blogId_uid}` | One like per user per blog |
+| `bookmarks/{blogId_uid}` | One bookmark per user per blog |
 
 ## Production Build
 
@@ -123,19 +124,19 @@ npm install -g firebase-tools
 firebase login
 ```
 
-Attach the project:
+Attach your project:
 
 ```bash
 firebase use --add
 ```
 
-Deploy rules and hosting:
+Deploy rules, indexes, and hosting:
 
 ```bash
-firebase deploy --only firestore:rules,firestore:indexes,storage,hosting
+npm run firebase:deploy
 ```
 
-Deploy only Firestore and Storage permissions:
+Or deploy only Firestore and Storage rules:
 
 ```bash
 npm run firebase:deploy:rules
@@ -150,18 +151,24 @@ firebase deploy --only hosting
 
 ## Security Notes
 
-- Client code checks blog ownership before edit/delete.
-- Firestore rules enforce author ownership and admin role checks.
-- Storage rules restrict uploads to authenticated owners and image MIME types.
-- Firebase Web App config is safe to expose, but `.env` should still be environment-specific and not committed.
-- Never commit private auth tokens, service account keys, refresh tokens, or provider secrets. Revoke any token that was pasted into public chat or source control.
+- Client code checks blog ownership before edit/delete operations.
+- Firestore rules enforce author ownership and admin role server-side.
+- Storage rules restrict uploads to authenticated users and image MIME types only.
+- Firebase Web App config is safe to expose publicly, but `.env` is gitignored and should never be committed.
+- Never commit private auth tokens, service account keys, or refresh tokens.
 
-## Step-by-Step Build Map
+## Tech Stack
 
-1. Project setup: Vite, React, ESLint, Tailwind, folder structure, routing shell.
-2. Firebase setup: Auth, Firestore, Storage, Hosting config, rules, indexes, environment variables.
-3. Authentication: `AuthContext`, signup/login/Google/reset/logout, protected routes.
-4. Blog CRUD: Firestore services, rich editor, image upload, draft/publish, ownership validation.
-5. UI components: Navbar, Footer, cards, loaders, search, filters, theme toggle, pagination, comments, likes, bookmarks, share buttons.
-6. Dashboard and profile: author-only posts, stats, recent activity, avatar/profile updates.
-7. Deployment: production build and Firebase Hosting deploy commands.
+| Technology | Purpose |
+|---|---|
+| React 18 + Vite | Frontend framework and build tool |
+| Firebase Auth | User authentication (Email, Google) |
+| Cloud Firestore | Real-time NoSQL database |
+| Firebase Storage | Image and file uploads |
+| Firebase Hosting | Static site deployment |
+| Tailwind CSS | Utility-first styling |
+| React Router v6 | Client-side routing |
+| React Quill | Rich text blog editor |
+| Framer Motion | Page transitions and animations |
+| React Hot Toast | Toast notifications |
+| Lucide React | Icon library |
